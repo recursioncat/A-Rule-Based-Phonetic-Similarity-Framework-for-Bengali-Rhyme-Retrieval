@@ -1,0 +1,151 @@
+This section intends to introduce the readers to key terms relating to linguistics referred to throughout the paper. It also discusses some of the considerations mentioned above in a little bit more detail.
+
+\subsection{Fundamental Terminology}
+
+\subsubsection{Key Terms}
+The following table summarizes the list of basic terms related to linguistics that are repeatedly used in this paper~\cite{LadefogedJohnson2015}.
+
+\begin{table}[ht]
+    \centering
+    \caption{Basic Linguistic Terms}
+    \label{tab:sample_grid}
+    \begin{tabularx}{\textwidth}{|p{2.8cm}|X|}
+        \hline
+        \textbf{Terms} & \textbf{Meanings} \\
+        \hline
+        Grapheme & Smallest functional unit of a writing system. Generally refers to the individual symbols in the alphabet of a language, but may consist of two or more characters. \\
+        \hline
+        Phoneme & Smallest unit of sound in a language. Generally refers to the sound produced by a given grapheme in a given word under a given context. \\
+        \hline
+        Phonetic Features & Acoustic properties that influence the sound of speech, such as manner, place, voicing, etc. \\
+        \hline
+        Orthography & Conventional writing practices of a language. \\ 
+        \hline
+        Orthographic Transparency & The degree to which pronunciation can be predicted from spelling, or vice versa. \\
+        \hline
+        G2P & Shorthand for Grapheme-to-Phoneme. Maps each grapheme to the sound it produces in a given word, either using a trained model or by hand. \\
+        \hline
+        Syllable & A unit of sound organized around a nucleus, typically a vowel. \\
+        \hline
+        Nucleus & Central part of a syllable, typically a vowel. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Composition of a Rhyme}
+An \textbf{onset} refers to a consonant preceding a syllable nucleus. A \textbf{coda} refers to consonants following the nucleus. A \textbf{rime}, as defined in Gordon et al.~\cite{Gordon2016}, is the nucleus and the coda of a syllable. A \textbf{rhyme} refers to perceived phonological similarities between words, given a language, context, and traditions~\cite{Knoop2021ImperfectRhymes}. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Syllable-Structure-768x569.png}
+    \caption{Structure of a syllable}
+    \label{fig:syllable_structure}
+\end{figure}
+
+\paragraph{Types of Rhymes}
+Rhymes can be broadly categorized into the following~\cite{Knoop2021ImperfectRhymes}:
+\begin{itemize}
+    \item \textbf{Perfect Rhyme}: Exact phonological similarity. Example: Cat \& Bat.
+    \item \textbf{Slant / Imperfect Rhyme}: Approximate similarity. Example: Worm \& Swarm.
+    \item \textbf{Non-Rhyme}: Words that do not rhyme. Example: Rat \& House.
+\end{itemize}
+
+\subsubsection{Basic Phonetic Features}
+Phonetic features refer to the properties that influence the sound of speech. Consonants are commonly classified on the basis of the following~\cite{LadefogedJohnson2015}:
+
+\begin{table}[ht]
+    \centering
+    \caption{Basic phonetic features for consonants}
+    \label{tab:phonetic_features_consonant}
+    \begin{tabularx}{\textwidth}{|p{2.3cm}|X|X|}
+        \hline
+        \textbf{Feature} & \textbf{Meaning} & \textbf{Examples} \\
+        \hline
+        Place of Articulation &
+        Location of the primary constriction in the vocal tract. &
+        Bilabial (/p, b/), Labiodental (/f, v/), Dental (/theta, eth/), Alveolar (/t, z/), Postalveolar (/sh/), Velar (/k, g/). \\
+        \hline
+        Manner of Articulation &
+        How airflow is obstructed or modified during speech production. &
+        Plosive (/p, b/), Fricative (/f, v/), Affricate (/tsh/), Nasal (/m, n/). \\
+        \hline
+        Voicing &
+        Whether the vocal folds vibrate during sound production. &
+        Voiced (/b, d, g/), Voiceless (/p, t, k/). \\
+        \hline
+        Aspiration &
+        A burst of breath following the release of a consonant. &
+        Aspirated (/p\textsuperscript{h}/), Unaspirated (/p/). \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/consonentfeatures.png}
+    \caption{Phonetic features of consonants mapped out}
+    \label{fig:consonant_feature}
+\end{figure}
+
+\begin{table}[ht]
+    \centering
+    \caption{Basic phonetic features for vowels}
+    \label{tab:phonetic_features_vowel}
+    \begin{tabularx}{\textwidth}{|p{2.3cm}|X|X|}
+        \hline
+        \textbf{Feature} & \textbf{Meaning} & \textbf{Examples} \\
+        \hline
+        Height &
+        Height of tongue during pronunciation. &
+        Close, close-mid, open-mid, open. \\
+        \hline
+        Backness &
+        Position of tongue (Forward $\rightarrow$ Backward). &
+        Front, central, back. \\
+        \hline
+        Rounding &
+        Whether lips are rounded during sound production. &
+        Rounded, unrounded. \\
+        \hline
+        Nasality &
+        Whether air passes through the nasal cavity. &
+        Oral, Nasal. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/vowelfeatures.jpg}
+    \caption{Phonetic features of vowels mapped out}
+    \label{fig:vowel_feature}
+\end{figure}
+
+\subsection{Consderations Specific to Bangla}
+\begin{itemize}
+    \item \textbf{Conjunct Consonants}: Bangla often merges two or more consonants together to create a new sound. For example: {\banglafont ক} + {\banglafont ষ} = {\banglafont ক্ষ}. This system is built into the Bangla Orthography and provides an additional level of challenge when comparing suffixes without a dedicated phoneme dictionary. A simple solution is to \textbf{Normalize} the Bangla script using. This breaks down characters into single and standardized sequence of code points making it easier to compare character to character. For example: {\banglafont ক্ষ} = {\banglafont ক্} + {\banglafont ষ্}. There are several types of Unicode Normalization. We will use \textbf{NFC} normalization.
+    \item \textbf{Vowel Suppression and Realisation}: Every consonant in bangla has a built in {\banglafont অ}, unless they are modified with another vowel. Therefore {\banglafont ক} is actually pronounced {\banglafont ক্} + {\banglafont অ}. This is automatically handled when we normalize the text as it breaks the characters down into single characters.
+    \item \textbf{Vowel Diacritics}: Alongside the 11 \textit{matras}, which break down into their non dependent form after normalization, for example {\banglafont কী} becomes {\banglafont ক্} + {\banglafont ঈ}; Bangla also has the following:-
+
+
+\begin{tabularx}{\textwidth}{|p{2.3cm}|X|X|}
+        \hline
+        \textbf{Character} & \textbf{Name} & \textbf{Use} \\
+        \hline
+       {\banglafont ্} & {\banglafont হসন্ত} (Hashanta) & Used to denote that the inherent vowel sound can be stripped. \\
+        \hline
+        {\banglafont র ্} &
+        {\banglafont রেফ} Ref &
+        Denote an R sound before a given character as in {\banglafont ধর্ম} dharma. \\
+        \hline
+        {\banglafont ্য} &
+        {\banglafont য-ফলা }(jô-phôla) &
+        Produces the ae sound. \\
+        \hline
+\end{tabularx}
+
+it is important to note that all of these issues can be solved using normalization.
+
+    \item \textbf{Nazalisation}: Nazalization is when air is forced through the nasal cavity while uttering a sound. Bangla uses {\banglafont ँ} (chandrabindu) to denote nazalisation. Whilst nasalization is an important feature of the language, it does not effect rhymes very heavily. For example: {\banglafont হাশ} rhymes with {\banglafont হাঁস} despite difference in nasalization. Thus this paper will treat nasalization as out of scope.
+\end{itemize}
+    

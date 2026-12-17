@@ -1,0 +1,65 @@
+% Main manuscript file — based on the supplied Springer LLNCS samplepaper.tex.
+% Compile this file, not the individual files in sections/.
+\documentclass[runningheads]{llncs}
+
+% Keep the package set conservative for compatibility with LLNCS.
+% \usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{algorithm2e}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{csquotes}
+\usepackage{url}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+
+\usepackage{fontspec}
+\usepackage[bangla]{babel}
+
+\newfontfamily\banglafont{Noto Serif Bengali}[Script=Bengali, Renderer=HarfBuzz]
+
+% Add packages only when the manuscript needs them and check LLNCS compatibility.
+
+\begin{document}
+
+\title{A Rule-Based Phonetic Similarity Framework for Bengali Rhyme Retrieval}
+% If needed, provide a shorter running title:
+% \titlerunning{Bengali Phonetic Rhyme Retrieval}
+
+% Replace placeholders with the agreed author list and affiliations.
+\author{Rishit Chakraborty\inst{1}}
+\authorrunning{Rishit Chakraborty}
+\institute{Sister Nivedita University, Kolkata, India\\
+\email{rischak26@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\keywords{Bengali NLP \and Grapheme-to-Phoneme Conversion \and Phonetics \and Rhyme Retrieval \and Phonetic Similarity}
+\end{abstract}
+
+\section{Introduction}
+\input{sections/introduction}
+
+\section{Linguistic Background}
+\input{sections/linguistic_background}
+
+\section{Related Work}
+\input{sections/related_work}
+
+\section{Proposed Method}
+\input{sections/proposed_method}
+
+\section{Proposed Evaluation and Comparative Analysis}
+\input{sections/evaluation_plan}
+
+\section{Conclusion and Future Work}
+\input{sections/conclusion}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}
