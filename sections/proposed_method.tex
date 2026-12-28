@@ -1,10 +1,158 @@
-% Describe only the method already designed or implemented.
-% Suggested subsections:
-% \subsection{Input Normalization}
-% \subsection{Grapheme and Phonetic Feature Representation}
-% \subsection{Rhyme-Bearing Segment Extraction}
-% \subsection{Edit-Distance-Based Similarity}
-% \subsection{Proposed Feature-Weighted Similarity}
-%
-% Mark unimplemented components as proposed or under development.
-tbw
+This section discusses the rhyme detection apporoach being proposed by this paper and examines the algorithmic implementation of those approaches. It follows the general pattern as shown below:-
+
+\subsection{Extracting Phonetic Features From Graphemes}
+To avoid using a G2P model, this approach quantifies the features of each letter of the alphabet, based on how they are traditionally pronounced. This helps in finding the similarity between two given graphemes. Each consonant is decomoposed as follows:-
+
+\begin{lstlisting}
+    Grapheme: Letter symbol
+    Place: 0 - Velar, 1 - Palatial, 2 - Retroflex, 3 - Dental, 4 - Labial, 5 - Glottal
+    Manner: 0 - Stop, 1 - Nasal, 2 - Affricate, 3 - Approximant, 4 - Latteral Approximant, 5 - Fricative
+    Voicing: 0 - Voiceless, 1 - Voiced
+    Aspiration: 0 - Unaspirated, 1 - Aspirated, 2 - Not Applicable
+\end{lstlisting}
+
+and the vowels can be decomposed using the following features :-
+\begin{lstlisting}
+    Grapheme: Letter Symbol
+    Height: 0 - low, 1 - mid, 2 - high
+    Backness: 0 - back, 1 - central, 2 - front
+    Length: 0 - Short, 1 - Long, 2 - Dipthong
+    Dependent: 0 - Matra, 1 - Indipendent
+\end{lstlisting}
+
+These features are extremely helpful when comparing substitutions, or the distance between two letters in a word. Each letter of the alpahbet (both dependent and Indipendent) must be broken down into these features before comparison.
+
+\subsection{Unicode Normalization}
+Unicode normalization converts text with multiple valid code-point representations into a single, predictable sequence so comparisons, searches, and storage behaves consistently. In this scenario we will be using \textbf{NFD} Normalization to break down conjuncts and dependent vowels or \textit{Matras} into separate characters that can be individually compared.
+
+\subsection{Extracting Rhyme Section}
+As referenced previously, traditional rhymes generally form from the last vowel cluster onwards. Comparing while words makes little sense for rhyme finding since it unnecessarily adds to the errors or distance between two rhyming words. However there is a case to be made as to whether cosidering the rhyming sections from the second last vowel cluster provides more context. There is a more detailed discussion regarding this in the evaluation plan section. However a basic code to extract the rhyming part of a word, in this case from the final vowel onwards has been shown below:-
+
+\begin{lstlisting}
+    function extractRhymePart(normalizedWord){
+        last_vowel_id = None;
+        for (i = length(normalizedWord); i>=0; i--){ // Read Backwards until you hit a vowel or matra
+            if normalizedWord[i].isVowelorMatra(){
+                last_vowel_id = i;
+                break;
+            }
+        }
+
+        if last_vowel_id is None{
+            return normalizedWord;  // Return whole word if no vowel is found
+        }
+
+        if normalizedWord[last_vowel].isMatra(){
+            return normalizedWord[last_vowel_id - 1 : final_index]; // Return Dependent with the consonant
+        }
+
+        return normalizedWord[last_vowel_id:final_index]; // Return from last vowel onwards
+    }
+\end{lstlisting}
+
+\subsection{Scoring Rhymes}
+Given the rhyming sections of two words we can now proceed to finding the distance between them.
+\subsubsection{Positional Weightage}
+Since Rhymes are typically dependent on the final syllable, we can add extra weight to the final graphemes when comparing distances between them.
+\subsubsection{Substitution Weightage}
+Since we have the features of each letter in the alpahbet we can heavily penalize substitutions to phonemes that sound more different.
+
+Provided below is an example pseudocode for a distance finding algorithm based on these principles.
+
+\begin{lstlisting}
+    function findDistance(char1, char2){ // finds distance between 2 characters
+        if(char1 == char2)
+            return 1.0;  // If Sequences are the same, they rhyme perfectly.
+
+        c1t = getFeatures(char1);
+        c2t = getFeatures(char2);
+
+        if c1t is None or c2t is None
+            return 0.0;  // Unknown Character 
+
+        if type(c1t) != type(c2t)
+            return 0.0; // A Vowel substituted with a consonant never rhymes
+
+        if c1t.isVowel(){ // Gradually decrease score for each sort of mismatch
+            score = 1.0;
+            if (c1t.height != c2t.height)
+                score -= 0.2;
+            if (c1t.backness != c2t.backness)
+                score -= 0.2;
+            if (c1t.length != c2t.length)
+                score -= 0.1;
+            if (c1t.dependent != c2t.dependent)
+                score -= 0.05;
+
+            return max(score, 0.0);
+        } 
+        
+        else if c1t.isConsonant(){ // Gradually decrease score for each sort of mismatch
+        score = 1.0;
+        if (c1t.place != c2t.place)
+        score -= 0.5;
+        if (c1t.manner != c2t.manner)
+        score -= 0.4;
+        if (c1t.voicing != c2t.voicing)
+        score -= 0.2;
+        if (c1t.aspiration != c2t.aspiration)
+        score -= 0.1;
+        
+        return max(score, 0.0);
+        } 
+        
+        else return 0.0;
+        
+    }
+
+
+    function sequenceSimilarity(seq1, seq2){
+        // align from the end (for rhymes)
+        s1 = seq1[::-1];
+        s2 = seq2[::-1];
+        total = 0.0;
+        count = 0;
+
+        m = min(length(seq1), length(seq2));
+        for (i=0; i<m; i++){
+            a = seq1[length(seq1) - 1 - i];
+            b = seq2[length(seq2) - 1 - i];
+            total += findDistance(a, b);
+            count += 1;
+        }
+
+        if count == 0:
+            return 0.0
+
+        return total / count // Return normalized value
+    }
+
+
+
+    function rhymeScore(word1, wordInDict){
+        r1 = extractRhymePart(normalize(word1));
+        r2 = extractRhymePart(normalize(wordInDict));
+
+        if r1 == r2
+            return 1.0;
+
+        overlap = 0
+        m = min(length(r1), length(r2));
+        for (i=0; i<m; i++){
+            if r1[length(r1) - 1 - i] == r2[length(r2) - 1 - i]
+                overlap += 1;
+            else
+                break;
+        }
+        slant = overlap / max(length(r1), length(r2));
+        forced = sequenceSimilarity(r1, r2);
+
+
+        // Fallback to simple Levenshtein Ratio
+        lev = LevenshteinRatio(r1, r2);
+
+        return max(slant, forced. lev);
+    }
+\end{lstlisting}
+
+Using the stated methods any word can be scored against any other word in a given corpus of the same language. Those Scores could be sorted to find the best rhymes using a \textbf{threshold} value.

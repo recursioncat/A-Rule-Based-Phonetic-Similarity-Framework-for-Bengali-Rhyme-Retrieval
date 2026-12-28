@@ -1,6 +1,16 @@
-% This is a proposed evaluation plan, not a Results section.
-% Describe candidate baselines, query-word sampling, human annotation,
-% variety-specific judgements, metrics, and planned error analysis.
-% Potential metrics: Precision@K, NDCG@K, and inter-annotator agreement.
-% GPT outputs and dictionary entries are comparison/reference sources, not ground truth.
-tbw
+This is where I require most of your help Ma'am. In this section I plan to test my algorithm against all that already exists. I also want to test some what happens when I change some of the parameters. I don't have good ideas on how to test the following:-
+
+\subsection{Quality of Rhymes}
+Generated rhymes need to be assessed on the basis of their quality. One method is to make a human sit and put each rhyme into buckets of 'Good', 'Passable' and 'Not Rhyme'. This test can be repeated with existing techologies too. Other methods could include no of words generated, and other precision methods.
+
+\subsection{Tweaking the parameters}
+Measuring changes by tweaking the following:-
+\begin{enumerate}
+    \item Threshold Value for a Good Rhyme
+    \item Different Cutoff Lengths
+    \item Various penalty weights
+\end{enumerate}
+Need to compare and systematically approach the best values possible. 
+
+\subsection{Streamlining Computation}
+The speed of computation can be increased by calculating the rhyme scores of each grapheme againts each other and storing it in a m x m lookup matrix, instead of calculating the distance each time algorithmically. 
